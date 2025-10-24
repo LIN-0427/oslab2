@@ -1,0 +1,116 @@
+
+OpenSBI v0.4 (Jul  2 2019 11:53:53)
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFIMSU
+Platform Max HARTs     : 8
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 112 KB
+Runtime SBI Version    : 0.1
+
+PMP0: 0x0000000080000000-0x000000008001ffff (A)
+PMP1: 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+DTB Init
+HartID: 0
+DTB Address: 0x82200000
+Physical Memory from DTB:
+  Base: 0x0000000080000000
+  Size: 0x0000000008000000 (128 MB)
+  End:  0x0000000087ffffff
+DTB init completed
+(THU.CST) os is loading ...
+Special kernel symbols:
+  entry  0xffffffffc02000d8 (virtual)
+  etext  0xffffffffc0201828 (virtual)
+  edata  0xffffffffc0206018 (virtual)
+  end    0xffffffffc0206130 (virtual)
+Kernel executable memory footprint: 25KB
+memory management: buddy_pmm_manager
+[buddy] buddy_init() start
+[buddy] buddy_init() done
+physcial memory map:
+  memory: 0x0000000008000000, [0x0000000080000000, 0x0000000087ffffff].
+[buddy] buddy_init_memmap: base=0xffffffffc020f318 n=31929
+[buddy] buddy_init_memmap: finished, total free pages=31929
+[buddy_check] ===== BUDDY SYSTEM TEST START =====
+[buddy_check] Initial system state: 31929 free pages
+[buddy_check] start deterministic tests
+[buddy_check]   Test 1: Single page allocation
+    [before] free pages: 31929
+    [alloc] page a at 0xffffffffc0346fd8 (page_index=32767), free: 31928
+    [alloc] page b at 0xffffffffc0346e98 (page_index=32759), free: 31927
+    [alloc] page c at 0xffffffffc0346ec0 (page_index=32760), free: 31926
+[buddy_check]   Test 2: Single page free and coalescing
+    [free] page b, free: 31927
+    [free] page a, free: 31928 (coalesced)
+    [free] page c, free: 31929 (all freed)
+[buddy_check]   Test 3: Multi-page allocation (power of 2)
+    [before] free pages: 31929
+    [alloc] 2 pages at 0xffffffffc0346ee8 (order=1), free: 31927
+    [alloc] 4 pages at 0xffffffffc0346f38 (order=2), free: 31923
+    [free] 2 pages, free: 31925
+    [free] 4 pages, free: 31929 (restored)
+[buddy_check]   Test 4: Non-power-of-2 allocation (rounded up)
+    [before] free pages: 31929
+    [alloc] requested 3 pages, allocated 4 pages at 0xffffffffc0346f38 (rounded to order=2), free: 31925
+    [free] 3 pages (actually 4), free: 31929
+[buddy_check]   Test 5: Large block allocation
+    [before] free pages: 31929, requesting 512 pages (order=9)
+    [alloc] large block at 0xffffffffc033b318, free: 31417
+    [free] large block, free: 31929
+[buddy_check]   Test 6: Verify coalescing after mixed operations
+    [phase 1] allocating 4 blocks of 2 pages each
+      [alloc] block a (2 pages) at 0xffffffffc0346ee8, free: 31927
+      [alloc] block b (2 pages) at 0xffffffffc0346f38, free: 31925
+      [alloc] block c (2 pages) at 0xffffffffc0346f88, free: 31923
+      [alloc] block d (2 pages) at 0xffffffffc0346c18, free: 31921
+    [phase 2] freeing blocks in reverse order to test coalescing
+      [free] block d, free: 31923
+      [free] block b, free: 31925
+      [free] block c, free: 31927
+      [free] block a, free: 31929 (all 8 pages freed)
+    [phase 3] testing if blocks coalesced: trying to alloc 8 pages
+      [alloc] successfully allocated 8 pages at 0xffffffffc0346d58 (coalescing worked!), free: 31921
+      [free] 8 pages, free: 31929
+[buddy_check] deterministic tests done
+[buddy_check] start randomized stress tests
+[buddy_check] randomized round 1/4
+    [random_test] initial free pages: 31929
+    [random_test] allocating 256 random blocks (1-16 pages each)...
+    [random_test] allocation done: 256/256 succeeded, free: 29125
+    [random_test] freeing blocks in reverse order...
+    [random_test] all 256 blocks freed, free: 31929 (restored: 31929)
+[buddy_check] randomized round 2/4
+    [random_test] initial free pages: 31929
+    [random_test] allocating 256 random blocks (1-16 pages each)...
+    [random_test] allocation done: 256/256 succeeded, free: 29125
+    [random_test] freeing blocks in reverse order...
+    [random_test] all 256 blocks freed, free: 31929 (restored: 31929)
+[buddy_check] randomized round 3/4
+    [random_test] initial free pages: 31929
+    [random_test] allocating 256 random blocks (1-16 pages each)...
+    [random_test] allocation done: 256/256 succeeded, free: 29125
+    [random_test] freeing blocks in reverse order...
+    [random_test] all 256 blocks freed, free: 31929 (restored: 31929)
+[buddy_check] randomized round 4/4
+    [random_test] initial free pages: 31929
+    [random_test] allocating 256 random blocks (1-16 pages each)...
+    [random_test] allocation done: 256/256 succeeded, free: 29125
+    [random_test] freeing blocks in reverse order...
+    [random_test] all 256 blocks freed, free: 31929 (restored: 31929)
+[buddy_check] randomized tests done
+[buddy_check] ===== BUDDY SYSTEM TEST SUMMARY =====
+[buddy_check] Final free pages: 31929 (initial: 31929)
+[buddy_check] finished, buddy_check() succeeded!
+check_alloc_page() succeeded!
+satp virtual address: 0xffffffffc0205000
+satp physical address: 0x0000000080205000

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make clean:*)",
+      "Bash(make:*)",
+      "Bash(/dev/null)",
+      "Bash(timeout 5 qemu-system-riscv64:*)",
+      "Bash(timeout 3 qemu-system-riscv64:*)",
+      "Bash(timeout 30 make:*)",
+      "Bash(timeout 60 make:*)",
+      "Bash(cat:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
